@@ -20,3 +20,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "TattooFonts"
 include(":shared")
+include(":androidApp")
