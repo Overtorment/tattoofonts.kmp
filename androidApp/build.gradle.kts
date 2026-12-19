@@ -28,8 +28,8 @@ android {
         applicationId = "co.yamobil.tattoofonts"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 30000
+        versionName = "3.0.0"
     }
 
     compileOptions {

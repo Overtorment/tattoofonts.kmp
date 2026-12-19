@@ -10,6 +10,13 @@ plugins {
 kotlin {
     jvm()
 
+    listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
+        target.binaries.framework {
+            baseName = "Shared"
+            isStatic = true
+        }
+    }
+
     android {
         namespace = "co.yamobil.tattoofonts.shared"
         compileSdk {
