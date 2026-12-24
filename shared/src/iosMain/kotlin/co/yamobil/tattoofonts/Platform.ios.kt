@@ -2,7 +2,6 @@
 
 package co.yamobil.tattoofonts
 
-import androidx.compose.ui.window.ComposeUIViewController
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.text.font.FontFamily
@@ -20,18 +19,10 @@ import platform.Foundation.NSData
 import platform.Foundation.create
 import platform.UIKit.UIImage
 import platform.UIKit.UIImageWriteToSavedPhotosAlbum
-import platform.UIKit.UIViewController
 
 private val families = HashMap<String, FontFamily>()
 
-fun MainViewController(): UIViewController {
-    if (TattooAssetStore.assets == null) {
-        TattooAssetStore.assets = IosBundleAssets()
-    }
-    return ComposeUIViewController { App() }
-}
-
-private class IosBundleAssets : TattooAssets {
+internal class IosBundleAssets : TattooAssets {
     override fun readBytes(path: String): ByteArray? {
         val file = path.substringAfterLast('/')
         val directory = path.substringBeforeLast('/', "").ifEmpty { null }
