@@ -207,13 +207,13 @@ private fun FontsScreen(catalog: List<FaceFont>, phrase: String, onPick: (String
         LazyColumn(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(top = 50.dp)) {
             items(catalog, key = { it.file }) { face ->
                 Row(
-                    Modifier.fillMaxWidth().height(52.dp).background(Color.White.copy(alpha = 0.9f)).clipToBounds().clickable { onPick(face.name) }.padding(horizontal = 10.dp),
+                    Modifier.fillMaxWidth().height(80.dp).background(Color.White.copy(alpha = 0.9f)).clipToBounds().clickable { onPick(face.name) }.padding(horizontal = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         sample,
                         fontFamily = remember(face.file) { fontFamily(face.file) },
-                        fontSize = 20.sp,
+                        fontSize = 40.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         color = Ink,
