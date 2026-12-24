@@ -174,7 +174,7 @@ private fun MainScreen(
                 "multiline text",
                 color = Color.Blue,
                 fontSize = 13.sp,
-                modifier = Modifier.padding(top = 6.dp).clickable(onClick = onMulti).align(Alignment.Start).padding(start = 24.dp),
+                modifier = Modifier.padding(top = 6.dp).clickable(onClick = onMulti),
             )
             SketchText(phrase, face, textSize.sp, Modifier.padding(top = 8.dp).fillMaxWidth().weight(1f))
         }

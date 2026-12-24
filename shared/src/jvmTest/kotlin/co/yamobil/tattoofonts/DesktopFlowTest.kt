@@ -44,6 +44,10 @@ class DesktopFlowTest {
 
         onNodeWithText("Tattoo Fonts 2").assertExists()
         assertTrue(onAllNodesWithText("Hello Tatto!").fetchSemanticsNodes().size >= 2)
+        val link = onNodeWithText("multiline text").fetchSemanticsNode().boundsInRoot
+        val root = onRoot().fetchSemanticsNode().boundsInRoot
+        val mid = (link.left + link.right) / 2f
+        assertTrue(kotlin.math.abs(mid - root.width / 2f) < 2f, "multiline text center $mid, screen ${root.width}")
 
         onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)).performTouchInput { swipeRight() }
         waitForIdle()

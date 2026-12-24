@@ -28,7 +28,7 @@ class ExportBoundsTest {
         val bottom = (h - 1 downTo 0).first { y -> (0 until w).any { x -> ink(x, y) } }
         val left = (0 until w).first { x -> (0 until h).any { y -> ink(x, y) } }
         val right = (w - 1 downTo 0).first { x -> (0 until h).any { y -> ink(x, y) } }
-        assertTrue(top >= 8, "top margin $top")
+        assertTrue(top in 20..28, "top margin $top")
         assertTrue(left >= 8, "left margin $left")
         assertTrue(w - 1 - right >= 8, "right margin ${w - 1 - right}")
         assertTrue(h - 1 - bottom >= 8, "bottom margin ${h - 1 - bottom}")

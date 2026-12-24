@@ -46,7 +46,8 @@ actual fun saveSketch(assetPath: String, text: String, sizePx: Float): Boolean {
         textAlign = Paint.Align.LEFT
     }
     val lines = text.ifBlank { " " }.split('\n')
-    val pad = 24
+    val margin = 24
+    val canvasPad = margin + kotlin.math.ceil(sketchSlack(sizePx)).toInt()
     val measured = lines.map { line ->
         val rect = Rect()
         val sample = line.ifEmpty { " " }
@@ -58,15 +59,16 @@ actual fun saveSketch(assetPath: String, text: String, sizePx: Float): Boolean {
     val glyphTop = measured.minOf { it.top }
     val glyphBottom = measured.maxOf { it.bottom }
     val lineStep = (paint.fontMetrics.descent - paint.fontMetrics.ascent).coerceAtLeast((glyphBottom - glyphTop).toFloat())
-    val width = (right - left + pad * 2).coerceIn(64, 2000)
-    val height = (glyphBottom - glyphTop + lineStep * (lines.size - 1) + pad * 2).toInt().coerceIn(64, 2000)
+    val width = (right - left + canvasPad * 2).coerceIn(64, 8000)
+    val height = (glyphBottom - glyphTop + lineStep * (lines.size - 1) + canvasPad * 2).toInt().coerceIn(64, 8000)
     val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
-    var baseline = pad - glyphTop.toFloat()
+    var baseline = canvasPad - glyphTop.toFloat()
     for (line in lines) {
-        canvas.drawText(line, (pad - left).toFloat(), baseline, paint)
+        canvas.drawText(line, (canvasPad - left).toFloat(), baseline, paint)
         baseline += lineStep
     }
+    val cropped = cropToInk(bitmap, margin)
     val values = ContentValues().apply {
         put(MediaStore.Images.Media.DISPLAY_NAME, "tattoo-${System.currentTimeMillis()}.png")
         put(MediaStore.Images.Media.MIME_TYPE, "image/png")
@@ -74,8 +76,27 @@ actual fun saveSketch(assetPath: String, text: String, sizePx: Float): Boolean {
     }
     val uri = context.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: return false
     return context.contentResolver.openOutputStream(uri)?.use { stream ->
-        bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+        cropped.compress(Bitmap.CompressFormat.PNG, 100, stream)
     } ?: false
+}
+
+private fun cropToInk(bitmap: Bitmap, pad: Int): Bitmap {
+    var left = bitmap.width
+    var top = bitmap.height
+    var right = -1
+    var bottom = -1
+    for (y in 0 until bitmap.height) {
+        for (x in 0 until bitmap.width) {
+            if (bitmap.getPixel(x, y) ushr 24 == 0) continue
+            if (x < left) left = x
+            if (x > right) right = x
+            if (y < top) top = y
+            if (y > bottom) bottom = y
+        }
+    }
+    if (right < 0) return bitmap
+    val crop = cropAroundInk(InkEdges(left, top, right, bottom), pad, bitmap.width, bitmap.height)
+    return Bitmap.createBitmap(bitmap, crop.left, crop.top, crop.right - crop.left + 1, crop.bottom - crop.top + 1)
 }
 
 actual fun openStoreListing() {

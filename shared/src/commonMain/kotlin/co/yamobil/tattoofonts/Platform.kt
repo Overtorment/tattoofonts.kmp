@@ -31,3 +31,18 @@ expect fun fontFamily(assetPath: String): FontFamily
 expect fun saveSketch(assetPath: String, text: String, sizePx: Float): Boolean
 
 expect fun openStoreListing()
+
+fun appleStoreListing(): String =
+    "https://itunes.apple.com/us/app/tattoo-fonts/id802273000"
+
+internal fun sketchSlack(sizePx: Float): Float = maxOf(16f, sizePx * 0.25f)
+
+internal data class InkEdges(val left: Int, val top: Int, val right: Int, val bottom: Int)
+
+internal fun cropAroundInk(ink: InkEdges, pad: Int, canvasWidth: Int, canvasHeight: Int): InkEdges =
+    InkEdges(
+        left = (ink.left - pad).coerceIn(0, canvasWidth - 1),
+        top = (ink.top - pad).coerceIn(0, canvasHeight - 1),
+        right = (ink.right + pad).coerceIn(0, canvasWidth - 1),
+        bottom = (ink.bottom + pad).coerceIn(0, canvasHeight - 1),
+    )
