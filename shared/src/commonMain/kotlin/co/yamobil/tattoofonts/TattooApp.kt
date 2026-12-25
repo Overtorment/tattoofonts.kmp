@@ -204,7 +204,7 @@ private fun FontsScreen(catalog: List<FaceFont>, phrase: String, onPick: (String
         if (bg != null) Image(bg, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alignment = Alignment.BottomCenter)
         Toolbar("Fonts List")
         DarkButton("Back", Modifier.statusBarsPadding().padding(top = 10.dp, start = 10.dp).width(60.dp), onBack)
-        LazyColumn(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(top = 50.dp)) {
+        LazyColumn(Modifier.fillMaxSize().statusBarsPadding().padding(top = 50.dp)) {
             items(catalog, key = { it.file }) { face ->
                 Row(
                     Modifier.fillMaxWidth().height(80.dp).background(Color.White.copy(alpha = 0.9f)).clipToBounds().clickable { onPick(face.name) }.padding(horizontal = 10.dp),
